@@ -107,9 +107,10 @@ hl.workspace_rule({ workspace = "9", monitor = "DP-2" })
 hl.workspace_rule({ workspace = "10", monitor = "DP-2" })
 
 
--- REGRAS DE JANELAS (LAYER RULES)
-hl.layer_rule({ name = "rofi-blur", match = { namespace = "rofi" }, blur = true })
+-- REGRAS DE CAMADAS (LAYER RULES)
+hl.layer_rule({ name = "rofi-blur", match = { namespace = "rofi" }, blur = true, ignore_alpha = 0.5 })
 hl.layer_rule({ name = "waybar-blur", match = { namespace = "waybar" }, blur = true })
+hl.layer_rule({ name = "mako-blur", match = { namespace = "notifications" }, blur = true, ignore_alpha = 0.5 })
 
 -- REGRAS DE JANELAS (WINDOW RULES)
 -- Correção para arrastar janelas no XWayland
