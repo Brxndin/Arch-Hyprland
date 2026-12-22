@@ -142,8 +142,27 @@ hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- hl.bind(mainMod .. " + M", hl.dsp.exit())
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("~/.config/hypr/exit_hyprland.sh"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("thunar"))
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
--- hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("hyprctl dispatch centerwindow"))
+-- hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + V", function()
+    local w = hl.get_active_window()
+    
+    if not w then
+        return
+    end
+    
+    if w.floating then
+        hl.dispatch(hl.dsp.window.float({ action = "unset", window = w }))
+    else
+        hl.dispatch(hl.dsp.window.float({ action = "set", window = w }))
+        
+        -- quando a janela fica flutuante, ela fica com um tamanho menor e centralizada
+        if w.class ~= "thunar" then
+            hl.dispatch(hl.dsp.window.resize({ x = 1000, y = 700, window = w }))
+        end
+
+        hl.dispatch(hl.dsp.window.center({ window = w }))
+    end
+end)
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
