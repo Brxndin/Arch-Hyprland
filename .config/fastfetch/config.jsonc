@@ -9,7 +9,7 @@
     },
     "uptime",
     "localip",
-    "locale",
+    // "locale",
     "break",
     {
         "type": "custom",
@@ -21,10 +21,10 @@
     "packages",
     "shell",
     "wm",
-    "wmtheme",
-    "theme",
+    // "wmtheme",
+    // "theme",
     "icons",
-    "font",
+    // "font",
     "cursor",
     "terminal",
     "terminalfont",
@@ -34,7 +34,11 @@
         // Título em negrito usando código ANSI
         "format": "  \u001b[1mHardware\u001b[0m"
     },
-    "display",
+    // "display",
+    {
+      "type": "display",
+      "compactType": "original-with-refresh-rate"
+    },
     // "de",
     "host",
     "cpu",
@@ -44,7 +48,7 @@
         "type": "memory",
         "key": "RAM"
     },
-    "swap",
+    // "swap",
     "disk",
     // "battery",
     // "poweradapter",
@@ -62,7 +66,8 @@
     "width": 33,
     "padding": {
         "top": 2,
-        "left": 2
+        "left": 2,
+        "right": 2
     }
   }
 }
