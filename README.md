@@ -30,7 +30,7 @@ Além disso, foram feitos diversos scripts em Shell para automatizar algumas tar
 
 ## Atalhos
 
-Lista dos atalhos principais. Para uma lista completa, verifique o arquivo [`.config/hypr/hyprland.lua`](.config/hypr/hyprland.lua).
+Lista dos atalhos principais. Para uma lista completa, verifique o arquivo [`./.config/hypr/hyprland.lua`](./.config/hypr/hyprland.lua).
 
 | Atalho | Ação |
 | :--- | :--- |
@@ -43,7 +43,7 @@ Lista dos atalhos principais. Para uma lista completa, verifique o arquivo [`.co
 
 ## Exemplos
 
-Algumas imagens de exemplo com os efeitos do sistema e dinâmica de cores e wallpapers com os aplicativos:
+Algumas imagens de exemplo com os efeitos do sistema e dinâmica de cores e wallpapers com os aplicativos. É possível ver mais exemplos em [`./examples`](./examples)
 
 | | |
 | :---: | :---: |
