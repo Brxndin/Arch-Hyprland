@@ -56,6 +56,9 @@ end)
 -- Carrega configuração de bordas
 dofile(os.getenv("HOME") .. "/.config/hypr/configuracoes_bordas_janelas.lua")
 
+local windowFloatWidth = 880
+local windowFloatHeight = 650
+
 hl.config({
     dwindle = {
         preserve_split = true,
@@ -79,7 +82,7 @@ hl.config({
 
 -- CURVAS E ANIMAÇÕES
 hl.curve("myBezier", { type = "bezier", points = { {0.05, 0.9}, {0.1, 1.05} } })
-hl.curve("fluent", { type = "bezier", points = { {0.1, 1},    {0, 1} } })
+hl.curve("fluent", { type = "bezier", points = { {0.1, 1}, {0, 1} } })
 
 hl.animation({ leaf = "windows", enabled = true, speed = 7,  bezier = "myBezier" })
 hl.animation({ leaf = "windowsOut", enabled = true, speed = 7,  bezier = "default", style = "popin 80%" })
@@ -127,7 +130,7 @@ hl.window_rule({
     no_focus = true,
 })
 
-hl.window_rule({ name = "thunar-rules", match = { class = "thunar" }, opacity = "0.8 0.8", float = true, size = "1000 700" })
+hl.window_rule({ name = "thunar-rules", match = { class = "thunar" }, opacity = "0.8 0.8", float = true, size = windowFloatWidth .. " " .. windowFloatHeight })
 hl.window_rule({ name = "nwg-look-float", match = { class = "nwg-look" }, float = true })
 hl.window_rule({ name = "blueman-float", match = { class = "blueman-manager" }, float = true })
 hl.window_rule({ name = "hyprpwcenter-float", match = { class = "hyprpwcenter" }, float = true })
@@ -157,7 +160,7 @@ hl.bind(mainMod .. " + V", function()
         
         -- quando a janela fica flutuante, ela fica com um tamanho menor e centralizada
         if w.class ~= "thunar" then
-            hl.dispatch(hl.dsp.window.resize({ x = 1000, y = 700, window = w }))
+            hl.dispatch(hl.dsp.window.resize({ x = windowFloatWidth, y = windowFloatHeight, window = w }))
         end
 
         hl.dispatch(hl.dsp.window.center({ window = w }))
